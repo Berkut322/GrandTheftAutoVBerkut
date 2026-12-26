@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Theft Auto V — Энциклопедия Лос-Сантоса</title>
+<style>
+  :root {
+    --bg-dark: #0b0c0e;
+    --bg-card: #14161a;
+    --bg-card-hover: #1c1f26;
+    --gta-green: #2ecc71;
+    --gta-green-dark: #1e8449;
+    --gta-gold: #f1c40f;
+    --gta-blue: #3498db;
+    --gta-orange: #e67e22;
+    --text-main: #f4f6f8;
+    --text-muted: #9aa0a6;
+    --border-color: #262a33;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Навигация */
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(11, 12, 14, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--gta-green);
+    z-index: 1000;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+
+  .logo {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo span {
+    background: var(--gta-green);
+    color: #000;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-style: italic;
+  }
+
+  nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  nav button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-main);
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  nav button:hover, nav button.active {
+    background: var(--gta-green);
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+  }
+
+  /* Главный баннер с размытым Лос-Анджелесом */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-la {
+    position: absolute;
+    inset: -24px;
+    background: url('https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+    filter: blur(8px) brightness(0.65) saturate(1.2);
+    transform: scale(1.04);
+    z-index: 0;
+    animation: bgBreath 18s ease-in-out infinite alternate;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(46, 204, 113, 0.24), transparent 55%),
+                radial-gradient(circle at bottom left, rgba(241, 196, 15, 0.16), transparent 55%),
+                linear-gradient(180deg, rgba(11, 12, 14, 0.55) 0%, rgba(11, 12, 14, 0.78) 65%, #0b0c0e 100%);
+    z-index: 1;
+  }
+
+  .hero > *:not(.hero-bg-la):not(.hero-overlay) {
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes bgBreath {
+    from { transform: scale(1.04); }
+    to { transform: scale(1.1); }
+  }
+
+  .hero-badge {
+    background: rgba(11, 12, 14, 0.65);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--gta-green);
+    color: var(--gta-green);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s ease forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85);
+    animation: fadeUp 0.9s ease forwards;
+  }
+
+  .hero h1 span {
+    color: var(--gta-green);
+    text-shadow: 0 0 28px rgba(46, 204, 113, 0.65);
+  }
+
+  .hero p {
+    max-width: 720px;
+    font-size: 1.15rem;
+    color: #e5e7eb;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    margin-bottom: 35px;
+    animation: fadeUp 1.1s ease forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1.3s ease forwards;
+  }
+
+  .btn-primary {
+    background: var(--gta-green);
+    color: #000;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: #27ae60;
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(46, 204, 113, 0.45);
+  }
+
+  .btn-secondary {
+    background: rgba(11, 12, 14, 0.55);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gta-gold);
+    color: var(--gta-gold);
+    transform: scale(1.05);
+  }
+
+  /* Контейнер подкаталогов */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 100px;
+  }
+
+  .tab-section {
+    display: none;
+    animation: tabFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .tab-section.active {
+    display: block;
+  }
+
+  .section-header {
+    border-left: 5px solid var(--gta-green);
+    padding-left: 20px;
+    margin-bottom: 35px;
+  }
+
+  .section-header h2 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  /* Википедия блок */
+  .wiki-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+  }
+
+  @media (max-width: 850px) {
+    .wiki-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 28px;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(46, 204, 113, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .card h3 {
+    font-size: 1.4rem;
+    color: var(--gta-green);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+  }
+
+  .card p {
+    margin-bottom: 15px;
+    color: #d5d8dc;
+  }
+
+  .infobox-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  .infobox-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+  }
+
+  .infobox-table td:first-child {
+    color: var(--text-muted);
+    font-weight: 600;
+    width: 45%;
+  }
+
+  /* Главные герои */
+  .heroes-switcher {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .hero-tab-btn {
+    flex: 1;
+    min-width: 240px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    color: #fff;
+    padding: 14px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .hero-thumb {
+    width: 58px;
+    height: 58px;
+    border-radius: 8px;
+    object-fit: cover;
+    object-position: top center;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    background: #0d0f12;
+  }
+
+  .hero-tab-info strong {
+    display: block;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+  }
+
+  .hero-tab-info span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .hero-tab-btn[data-hero="michael"].active,
+  .hero-tab-btn[data-hero="michael"]:hover {
+    border-color: var(--gta-blue);
+    box-shadow: 0 0 20px rgba(52, 152, 219, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .hero-tab-btn[data-hero="franklin"].active,
+  .hero-tab-btn[data-hero="franklin"]:hover {
+    border-color: var(--gta-green);
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .hero-tab-btn[data-hero="trevor"].active,
+  .hero-tab-btn[data-hero="trevor"]:hover {
+    border-color: var(--gta-orange);
+    box-shadow: 0 0 20px rgba(230, 126, 34, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .hero-profile {
+    display: none;
+    animation: tabFadeIn 0.45s ease forwards;
+  }
+
+  .hero-profile.active {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 30px;
+    align-items: start;
+  }
+
+  @media (max-width: 880px) {
+    .hero-profile.active {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero-avatar-box {
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero-portrait-wrap {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+    background: #0b0d10;
+    cursor: pointer;
+  }
+
+  .hero-portrait-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .hero-portrait-wrap:hover img {
+    transform: scale(1.06);
+  }
+
+  .hero-portrait-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.05) 45%, rgba(11,12,14,0.96) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+  }
+
+  .hero-ability-pill {
+    align-self: flex-start;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(6px);
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .hero-name-overlay h3 {
+    font-size: 1.85rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+  }
+
+  .hero-name-overlay p {
+    font-size: 0.9rem;
+    color: #d0d5dd;
+    margin-top: 3px;
+  }
+
+  .hero-stats-panel {
+    padding: 20px 22px 24px;
+  }
+
+  .bg-michael {
+    background: linear-gradient(180deg, #132c3e 0%, #0e1c28 100%);
+    border: 2px solid var(--gta-blue);
+  }
+
+  .bg-franklin {
+    background: linear-gradient(180deg, #123823 0%, #0b2014 100%);
+    border: 2px solid var(--gta-green);
+  }
+
+  .bg-trevor {
+    background: linear-gradient(180deg, #42290a 0%, #241605 100%);
+    border: 2px solid var(--gta-orange);
+  }
+
+  .stat-row {
+    margin-bottom: 12px;
+  }
+
+  .stat-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .stat-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  .stat-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .stat-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Галерея настоящих скриншотов GTA V */
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+    margin-bottom: 50px;
+  }
+
+  .photo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--gta-gold);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  }
+
+  .photo-wrapper {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background: #0d0f12;
+    position: relative;
+  }
+
+  .photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+
+  .photo-card:hover .photo-wrapper img {
+    transform: scale(1.08);
+  }
+
+  .photo-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.78);
+    color: var(--gta-gold);
+    border: 1px solid rgba(241, 196, 15, 0.5);
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .photo-caption {
+    padding: 16px;
+  }
+
+  .photo-caption h4 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+  }
+
+  .photo-caption p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* YouTube Трейлер блок */
+  .youtube-box {
+    background: var(--bg-card);
+    border: 2px solid var(--gta-green);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.75);
+    margin-bottom: 20px;
+  }
+
+  .trailer-switcher {
+    display: flex;
+    gap: 10px;
+    padding: 16px 20px;
+    background: #101216;
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .trailer-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .trailer-tab-btn {
+    background: #1a1d24;
+    color: #fff;
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .trailer-tab-btn.active,
+  .trailer-tab-btn:hover {
+    background: var(--gta-green);
+    color: #000;
+    border-color: var(--gta-green);
+  }
+
+  .video-responsive {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .trailer-footer-bar {
+    padding: 15px 22px;
+    background: #101216;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  /* Системные требования */
+  .specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+
+  @media (max-width: 768px) {
+    .specs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .spec-list {
+    list-style: none;
+  }
+
+  .spec-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  .spec-list li span:first-child {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .spec-list li span:last-child {
+    text-align: right;
+    font-weight: 700;
+  }
+
+  /* Модальное окно для полноэкранного просмотра фото */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .modal.open {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .modal-content {
+    background: var(--bg-card);
+    border: 2px solid var(--gta-green);
+    border-radius: 12px;
+    max-width: 920px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .modal-img {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: cover;
+    display: block;
+    background: #000;
+  }
+
+  .modal-body {
+    padding: 20px 25px;
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+
+  .close-modal:hover {
+    background: var(--gta-green);
+    color: #000;
+  }
+
+  /* Анимации */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes tabFadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .creator-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 18px;
+    background: rgba(46, 204, 113, 0.12);
+    border: 1px solid var(--gta-green);
+    border-radius: 6px;
+    color: var(--gta-green);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">GTA <span>V</span> WIKI</div>
+  <nav>
+    <button class="nav-btn active" onclick="switchTab('wiki', this)">О игре / Вики</button>
+    <button class="nav-btn" onclick="switchTab('heroes', this)">Главные герои</button>
+    <button class="nav-btn" onclick="switchTab('media', this)">Кадры и Трейлер</button>
+    <button class="nav-btn" onclick="switchTab('specs', this)">Системные требования</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg-la"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-badge">Добро пожаловать в Лос-Сантос</div>
+  <h1>GRAND THEFT AUTO <span>V</span></h1>
+  <p>Полная интерактивная энциклопедия культового экшена в открытом мире от Rockstar Games: сюжет, досье с фото на трёх главных героев, официальные кадры из игры, YouTube-трейлер и требования для ПК.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="scrollToSection('heroes')">Главные герои</button>
+    <button class="btn-secondary" onclick="scrollToSection('media')">Смотреть трейлер и фото</button>
+  </div>
+</section>
+
+<main id="main-content">
+
+  <!-- ПОДКАТАЛОГ 1: ВИКИПЕДИЯ ОБ ИГРЕ -->
+  <section id="wiki" class="tab-section active">
+    <div class="section-header">
+      <h2>Википедия: Что за игра и о чём она</h2>
+      <p>Подробная справка о мире Сан-Андреаса, игровом процессе и ключевой завязке сюжета</p>
+    </div>
+
+    <div class="wiki-grid">
+      <div class="card">
+        <h3>Что это за игра?</h3>
+        <p><strong>Grand Theft Auto V (GTA 5)</strong> — приключенческий боевик с открытым миром, разработанный студией Rockstar North и изданный Rockstar Games. Действие разворачивается в вымышленном штате Сан-Андреас на юге Калифорнии, центральным мегаполисом которого выступает солнечный <strong>Лос-Сантос</strong> (прототип Лос-Анджелеса) и прилегающий округ Блэйн.</p>
+        <p>Впервые в истории серии игра позволяет свободно переключаться между <strong>тремя главными героями</strong> практически в любой момент вне миссий, а также во время совместных ограблений, наблюдая за их повседневной жизнью и личными драмами.</p>
+
+        <h3 style="margin-top: 25px;">О чём сюжет?</h3>
+        <p>История начинается в 2004 году в заснеженном Людендорфе (Северный Янктон), где неудачное ограбление банка заканчивается гибелью одних участников и инсценировкой смерти Майкла Таунли. Спустя девять лет Майкл живёт по программе защиты свидетелей в роскошном особняке в Рокфорд-Хиллз под фамилией Де Санта, страдая от кризиса среднего возраста и разлада в семье.</p>
+        <p>Его спокойная жизнь рушится, когда он знакомится с молодым уличным автоугонщиком <strong>Франклином Клинтоном</strong>, а вскоре на пороге появляется его старый психопатичный подельник <strong>Тревор Филипс</strong>, узнавший, что Майкл жив. Троице приходится объединиться и провернуть серию дерзких ограблений, лавируя между коррумпированными агентами ФРБ, криминальными авторитетами и миллиардерами.</p>
+      </div>
+
+      <div class="card">
+        <h3>Краткая сводка</h3>
+        <table class="infobox-table">
+          <tr><td>Разработчик</td><td>Rockstar North</td></tr>
+          <tr><td>Издатель</td><td>Rockstar Games</td></tr>
+          <tr><td>Дата выхода</td><td>17 сентября 2013 (консоли)<br>14 апреля 2015 (ПК)</td></tr>
+          <tr><td>Жанр</td><td>Action-adventure, открытый мир</td></tr>
+          <tr><td>Движок</td><td>RAGE (Rockstar Advanced Game Engine)</td></tr>
+          <tr><td>Место действия</td><td>Лос-Сантос и округ Блэйн</td></tr>
+          <tr><td>Режимы</td><td>Одиночная кампания, GTA Online</td></tr>
+          <tr><td>Возрастной рейтинг</td><td>18+ (PEGI / ESRB M)</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДКАТАЛОГ 2: ГЛАВНЫЕ ГЕРОИ С ФОТОГРАФИЯМИ -->
+  <section id="heroes" class="tab-section">
+    <div class="section-header">
+      <h2>Подкаталог: Главные герои</h2>
+      <p>Нажмите на портрет героя, чтобы открыть его фото, биографию, возраст, прошлое и навыки</p>
+    </div>
+
+    <div class="heroes-switcher">
+      <button class="hero-tab-btn active" data-hero="michael" onclick="selectHero('michael', this)">
+        <img class="hero-thumb" src="https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_michael_1920x1080.jpg" alt="Майкл Де Санта">
+        <div class="hero-tab-info">
+          <strong>Майкл Де Санта</strong>
+          <span>Бывший грабитель банков • 45 лет</span>
+        </div>
+      </button>
+      <button class="hero-tab-btn" data-hero="franklin" onclick="selectHero('franklin', this)">
+        <img class="hero-thumb" src="https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_franklin_1920x1080.jpg" alt="Франклин Клинтон">
+        <div class="hero-tab-info">
+          <strong>Франклин Клинтон</strong>
+          <span>Уличный гонщик и угонщик • 25 лет</span>
+        </div>
+      </button>
+      <button class="hero-tab-btn" data-hero="trevor" onclick="selectHero('trevor', this)">
+        <img class="hero-thumb" src="https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_trevor_1920x1080.jpg" alt="Тревор Филипс">
+        <div class="hero-tab-info">
+          <strong>Тревор Филипс</strong>
+          <span>Бывший пилот и контрабандист • ~45 лет</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Профиль Майкла -->
+    <div id="hero-michael" class="hero-profile active">
+      <div class="hero-avatar-box bg-michael">
+        <div class="hero-portrait-wrap" onclick="openModal('https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_michael_1920x1080.jpg', 'Майкл Де Санта (Майкл Таунли)', 'Официальный арт Rockstar Games: бывший грабитель банков на пенсии, проживающий в особняке в Рокфорд-Хиллз.')">
+          <img src="https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_michael_1920x1080.jpg" alt="Фото Майкла Де Санты">
+          <div class="hero-portrait-overlay">
+            <span class="hero-ability-pill" style="color: #5dade2;">СПЕЦСПОСОБНОСТЬ: ЗАМЕДЛЕНИЕ В ПЕРЕСТРЕЛКЕ</span>
+            <div class="hero-name-overlay">
+              <h3>Майкл Де Санта</h3>
+              <p>Настоящее имя: Майкл Таунли • Нажмите на фото для увеличения</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats-panel">
+          <div class="stat-row"><div class="stat-label"><span>Стрельба</span><span>80%</span></div><div class="stat-bar"><div class="stat-fill" style="width:80%; background:#3498db;"></div></div></div>
+          <div class="stat-row"><div class="stat-label"><span>Скрытность</span><span>75%</span></div><div class="stat-bar"><div class="stat-fill" style="width:75%; background:#3498db;"></div></div></div>
+          <div class="stat-row"><div class="stat-label"><span>Вождение</span><span>55%</span></div><div class="stat-bar"><div class="stat-fill" style="width:55%; background:#3498db;"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Досье и биография</h3>
+        <p><strong>Возраст:</strong> 45 лет (на момент основных событий игры в 2013 году).</p>
+        <p><strong>Место жительства:</strong> Роскошный особняк в районе Рокфорд-Хиллз, Лос-Сантос.</p>
+        <p><strong>Прошлое:</strong> Вырос в неблагополучной семье на Среднем Западе США. В молодости подавал надежды в американском футболе, но из-за вспыльчивого характера и травм рано ушёл в криминал. Вместе с лучшим другом Тревором Филипсом совершил серию громких ограблений банков в 1990-х и начале 2000-х годов.</p>
+        <p><strong>Переломный момент:</strong> Женившись на бывшей танцовщице Аманде и заведя двоих детей (Джимми и Трейси), Майкл решил выйти из игры. Он заключил тайную сделку с агентом ФРБ Дейвом Нортоном, подстроил свою гибель в 2004 году в Северном Янктоне и переехал под чужой фамилией в солнечный Лос-Сантос.</p>
+        <p><strong>Характер:</strong> Циничный, расчётливый стратег, обожающий классическое кино Вайнвуда, но склонный к вспышкам гнева и депрессии.</p>
+      </div>
+    </div>
+
+    <!-- Профиль Франклина -->
+    <div id="hero-franklin" class="hero-profile">
+      <div class="hero-avatar-box bg-franklin">
+        <div class="hero-portrait-wrap" onclick="openModal('https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_franklin_1920x1080.jpg', 'Франклин Клинтон', 'Официальный арт Rockstar Games: талантливый водитель и амбициозный налётчик из Южного Лос-Сантоса.')">
+          <img src="https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_franklin_1920x1080.jpg" alt="Фото Франклина Клинтона">
+          <div class="hero-portrait-overlay">
+            <span class="hero-ability-pill" style="color: #58d68d;">СПЕЦСПОСОБНОСТЬ: ФОКУСИРОВКА ЗА РУЛЁМ</span>
+            <div class="hero-name-overlay">
+              <h3>Франклин Клинтон</h3>
+              <p>Питомец: ротвейлер Чоп • Нажмите на фото для увеличения</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats-panel">
+          <div class="stat-row"><div class="stat-label"><span>Вождение</span><span>85%</span></div><div class="stat-bar"><div class="stat-fill" style="width:85%; background:#2ecc71;"></div></div></div>
+          <div class="stat-row"><div class="stat-label"><span>Выносливость</span><span>70%</span></div><div class="stat-bar"><div class="stat-fill" style="width:70%; background:#2ecc71;"></div></div></div>
+          <div class="stat-row"><div class="stat-label"><span>Стрельба</span><span>50%</span></div><div class="stat-bar"><div class="stat-fill" style="width:50%; background:#2ecc71;"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Досье и биография</h3>
+        <p><strong>Возраст:</strong> 25 лет.</p>
+        <p><strong>Место жительства:</strong> Южный Лос-Сантос (позже — современный дом в Вайнвуд-Хиллз).</p>
+        <p><strong>Прошлое:</strong> Вырос в Южном Лос-Сантосе, не зная отца и рано потеряв мать из-за её зависимости. Воспитывался бабушкой и с подросткового возраста вращался в среде уличных банд («Семьи с Чемберлен-Хиллз») вместе с лучшим другом Ламаром Дэвисом.</p>
+        <p><strong>Путь к успеху:</strong> В отличие от Ламара, Франклин быстро понял, что мелкие разборки на районе не принесут настоящих денег. Он устроился работать в автосалон Симона Етаряна, занимаясь «возвратом» кредитных спорткаров. Во время одного из таких заданий он познакомился с Майклом Де Сантой, который стал для него наставником в мире крупных ограблений.</p>
+        <p><strong>Характер:</strong> Амбициозный, уравновешенный и преданный друзьям парень, стремящийся вырваться из бедного гетто в высший свет.</p>
+      </div>
+    </div>
+
+    <!-- Профиль Тревора -->
+    <div id="hero-trevor" class="hero-profile">
+      <div class="hero-avatar-box bg-trevor">
+        <div class="hero-portrait-wrap" onclick="openModal('https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_trevor_1920x1080.jpg', 'Тревор Филипс', 'Официальный арт Rockstar Games: бывший военный пилот и глава криминального синдиката в округе Блэйн.')">
+          <img src="https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_trevor_1920x1080.jpg" alt="Фото Тревора Филипса">
+          <div class="hero-portrait-overlay">
+            <span class="hero-ability-pill" style="color: #f5b041;">СПЕЦСПОСОБНОСТЬ: ЯРОСТЬ (ДВОЙНОЙ УРОН)</span>
+            <div class="hero-name-overlay">
+              <h3>Тревор Филипс</h3>
+              <p>Основатель «Trevor Philips Enterprises» • Нажмите на фото</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats-panel">
+          <div class="stat-row"><div class="stat-label"><span>Пилотирование</span><span>85%</span></div><div class="stat-bar"><div class="stat-fill" style="width:85%; background:#e67e22;"></div></div></div>
+          <div class="stat-row"><div class="stat-label"><span>Сила</span><span>80%</span></div><div class="stat-bar"><div class="stat-fill" style="width:80%; background:#e67e22;"></div></div></div>
+          <div class="stat-row"><div class="stat-label"><span>Стрельба</span><span>70%</span></div><div class="stat-bar"><div class="stat-fill" style="width:70%; background:#e67e22;"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Досье и биография</h3>
+        <p><strong>Возраст:</strong> Около 45–47 лет (ровесник Майкла).</p>
+        <p><strong>Место жительства:</strong> Трейлер в пустынном городке Сэнди-Шорс, округ Блэйн.</p>
+        <p><strong>Прошлое:</strong> Родился в Канаде недалеко от границы с США. Пережил тяжёлое детство с жестоким отцом и властной матерью. В юности поступил на службу в Королевские ВВС Канады и готовился стать боевым пилотом, но был отстранён прямо перед выпуском из-за провала психологического теста.</p>
+        <p><strong>Криминальная империя:</strong> Познакомившись с Майклом, стал его верным напарником по ограблениям. После событий 2004 года чудом спасся, осел в Сэнди-Шорс и создал собственную подпольную сеть по торговле оружием и запрещёнными веществами.</p>
+        <p><strong>Характер:</strong> Непредсказуемый социопат с взрывным темпераментом, но при этом по-своему верный кодексу чести и не терпящий предательства.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДКАТАЛОГ 3: НАСТОЯЩИЕ ФОТКИ И YOUTUBE ТРЕЙЛЕР -->
+  <section id="media" class="tab-section">
+    <div class="section-header">
+      <h2>Подкаталог: Официальные кадры из игры и Трейлер</h2>
+      <p>Настоящие скриншоты из Grand Theft Auto V (нажмите на фото для увеличения) и официальный трейлер с YouTube</p>
+    </div>
+
+    <div class="media-grid">
+      <!-- Кадр 1 -->
+      <div class="photo-card" onclick="openModal('https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_trevor_michael_franklin_1920x1080.jpg', 'Майкл, Франклин и Тревор на деле', 'Официальный арт Rockstar Games: главная криминальная троица Лос-Сантоса в полном составе.')">
+        <div class="photo-wrapper">
+          <img src="https://media-rockstargames-com.akamaized.net/rockstargames-newsite/img/global/downloads/wallpapers/games/v_trevor_michael_franklin_1920x1080.jpg" alt="Главные герои GTA 5">
+          <span class="photo-tag">Rockstar Art</span>
+        </div>
+        <div class="photo-caption">
+          <h4>Троица в деле</h4>
+          <p>Майкл, Франклин и Тревор перед очередным ограблением</p>
+        </div>
+      </div>
+
+      <!-- Кадр 2 -->
+      <div class="photo-card" onclick="openModal('https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/ec773812649d460e6d247f161001f74f93e7a480.jpg', 'Майкл Де Санта в ночном Лос-Сантосе', 'Официальный скриншот ПК-версии GTA V: Майкл на улицах мегаполиса.')">
+        <div class="photo-wrapper">
+          <img src="https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/ec773812649d460e6d247f161001f74f93e7a480.jpg" alt="Майкл в ночном Лос-Сантосе">
+          <span class="photo-tag">PC 4K Screen</span>
+        </div>
+        <div class="photo-caption">
+          <h4>Ночной Лос-Сантос</h4>
+          <p>Майкл Де Санта на улицах освещённого мегаполиса</p>
+        </div>
+      </div>
+
+      <!-- Кадр 3 -->
+      <div class="photo-card" onclick="openModal('https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/05b1b2b39c441e8259373a488f59326249a2a898.jpg', 'Вертолёт над горами Сан-Андреаса', 'Официальный скриншот из игры: воздушные полёты над хребтами округа Блэйн.')">
+        <div class="photo-wrapper">
+          <img src="https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/05b1b2b39c441e8259373a488f59326249a2a898.jpg" alt="Вертолёт над горами GTA 5">
+          <span class="photo-tag">Gameplay</span>
+        </div>
+        <div class="photo-caption">
+          <h4>Небо над округом Блэйн</h4>
+          <p>Полёты на вертолёте над горными хребтами Сан-Андреаса</p>
+        </div>
+      </div>
+
+      <!-- Кадр 4 -->
+      <div class="photo-card" onclick="openModal('https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/559f419e96b7546950d357e1f7f09a09f62f0284.jpg', 'Перестрелка в центре города', 'Официальный скриншот GTA V: динамичные уличные перестрелки и экшен.')">
+        <div class="photo-wrapper">
+          <img src="https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/559f419e96b7546950d357e1f7f09a09f62f0284.jpg" alt="Перестрелка в GTA 5">
+          <span class="photo-tag">Action</span>
+        </div>
+        <div class="photo-caption">
+          <h4>Жаркие перестрелки</h4>
+          <p>Ожесточённый бой на улицах Лос-Сантоса</p>
+        </div>
+      </div>
+
+      <!-- Кадр 5 -->
+      <div class="photo-card" onclick="openModal('https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/721a4b6b19a252095f97e2f3081a0848a0374f1e.jpg', 'Уличные гонки и тюнинг авто', 'Официальный скриншот ПК-версии: ночной заезд на модифицированном маслкаре.')">
+        <div class="photo-wrapper">
+          <img src="https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/721a4b6b19a252095f97e2f3081a0848a0374f1e.jpg" alt="Машина в GTA 5">
+          <span class="photo-tag">Cars & Tuning</span>
+        </div>
+        <div class="photo-caption">
+          <h4>Ночные заезды</h4>
+          <p>Скоростные гонки по ночным трассам Сан-Андреаса</p>
+        </div>
+      </div>
+
+      <!-- Кадр 6 -->
+      <div class="photo-card" onclick="openModal('https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/29448e372226386544634873e28816438e69a1a4.jpg', 'Франклин и Ламар в Южном Лос-Сантосе', 'Официальный скриншот сюжетной кампании: будни на родном районе.')">
+        <div class="photo-wrapper">
+          <img src="https://media-rockstargames-com.akamaized.net/tina-uploads/posts/1748koo9o829a9/29448e372226386544634873e28816438e69a1a4.jpg" alt="Франклин и Ламар GTA 5">
+          <span class="photo-tag">Story Mode</span>
+        </div>
+        <div class="photo-caption">
+          <h4>Франклин и Ламар</h4>
+          <p>Сюжетная сцена в Южном Лос-Сантосе</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>Официальный трейлер GTA V (YouTube)</h2>
+      <p>Выберите нужный трейлер от Rockstar Games и смотрите прямо на сайте</p>
+    </div>
+
+    <div class="youtube-box">
+      <div class="trailer-switcher">
+        <div class="trailer-tabs">
+          <button class="trailer-tab-btn active" onclick="setTrailer('QkkoHAzjnUs', 'https://www.youtube.com/watch?v=QkkoHAzjnUs', this)">1. Дебютный трейлер</button>
+          <button class="trailer-tab-btn" onclick="setTrailer('hvoD7ehZPcM', 'https://www.youtube.com/watch?v=hvoD7ehZPcM', this)">2. Официальный трейлер</button>
+        </div>
+        <a id="yt-direct-link" href="https://www.youtube.com/watch?v=QkkoHAzjnUs" target="_blank" rel="noopener" class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">Открыть на YouTube ↗</a>
+      </div>
+
+      <div class="video-responsive">
+        <iframe id="yt-player"
+                src="https://www.youtube-nocookie.com/embed/QkkoHAzjnUs?rel=0"
+                title="Grand Theft Auto V Official Trailer"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="trailer-footer-bar">
+        <span>Официальный канал <strong>Rockstar Games</strong> • HD качество</span>
+        <span>Если видео не грузится в плеере, нажмите «Открыть на YouTube ↗»</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДКАТАЛОГ 4: СИСТЕМНЫЕ ТРЕБОВАНИЯ -->
+  <section id="specs" class="tab-section">
+    <div class="section-header">
+      <h2>Системные требования GTA V (ПК)</h2>
+      <p>Официальные характеристики для запуска игры на компьютере или ноутбуке</p>
+    </div>
+
+    <div class="specs-grid">
+      <div class="card">
+        <h3 style="color: var(--gta-gold);">Минимальные требования</h3>
+        <ul class="spec-list">
+          <li><span>ОС</span><span>Windows 10 (64-бит)</span></li>
+          <li><span>Процессор</span><span>Intel Core 2 Quad Q6600 (2.40 ГГц) / AMD Phenom 9850</span></li>
+          <li><span>Оперативная память</span><span>4 ГБ ОЗУ</span></li>
+          <li><span>Видеокарта</span><span>NVIDIA 9800 GT 1 ГБ / AMD HD 4870 1 ГБ (DX 10)</span></li>
+          <li><span>Место на диске</span><span>110 ГБ свободного места</span></li>
+          <li><span>Звуковая карта</span><span>Совместимая с DirectX 10</span></li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color: var(--gta-green);">
+        <h3>Рекомендуемые требования</h3>
+        <ul class="spec-list">
+          <li><span>ОС</span><span>Windows 10 / 11 (64-бит)</span></li>
+          <li><span>Процессор</span><span>Intel Core i5-3470 (3.2 ГГц) / AMD X8 FX-8350 (4 ГГц)</span></li>
+          <li><span>Оперативная память</span><span>8 ГБ ОЗУ (лучше 16 ГБ с модами)</span></li>
+          <li><span>Видеокарта</span><span>NVIDIA GTX 660 2 ГБ / AMD HD 7870 2 ГБ</span></li>
+          <li><span>Место на диске</span><span>110 ГБ на SSD-накопителе</span></li>
+          <li><span>Сеть</span><span>Широкополосное подключение для GTA Online</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Модальное окно для полноэкранного просмотра фото -->
+<div class="modal" id="art-modal" onclick="closeModal(event)">
+  <div class="modal-content">
+    <button class="close-modal" onclick="document.getElementById('art-modal').classList.remove('open')">&times;</button>
+    <img id="modal-img" class="modal-img" src="" alt="Кадр из GTA V">
+    <div class="modal-body">
+      <h3 id="modal-title" style="color: var(--gta-green); font-size: 1.5rem; margin-bottom: 8px;"></h3>
+      <p id="modal-desc" style="color: #d5d8dc; font-size: 1rem;"></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>GTA V Wiki — Фан-энциклопедия по вселенной Grand Theft Auto V.</p>
+  <div class="creator-badge">Создатель сайта: Беркут</div>
+</footer>
+
+<script>
+  function switchTab(tabId, btnElement) {
+    document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    if (btnElement) {
+      btnElement.classList.add('active');
+    } else {
+      const targetBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+      if (targetBtn) targetBtn.classList.add('active');
+    }
+  }
+
+  function scrollToSection(tabId) {
+    switchTab(tabId);
+    document.getElementById('main-content').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function selectHero(heroId, btn) {
+    document.querySelectorAll('.hero-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.hero-profile').forEach(p => p.classList.remove('active'));
+    document.getElementById('hero-' + heroId).classList.add('active');
+  }
+
+  function openModal(imgSrc, title, desc) {
+    document.getElementById('modal-img').src = imgSrc;
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-desc').textContent = desc;
+    document.getElementById('art-modal').classList.add('open');
+  }
+
+  function closeModal(e) {
+    if (e.target.id === 'art-modal') {
+      document.getElementById('art-modal').classList.remove('open');
+    }
+  }
+
+  function setTrailer(videoId, directUrl, btn) {
+    document.querySelectorAll('.trailer-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('yt-player').src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+    document.getElementById('yt-direct-link').href = directUrl;
+  }
+</script>
+</body>
+</html>
